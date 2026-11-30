@@ -79,3 +79,7 @@ Press **▣ CARD** on any claim to save a 1200×630 image of it (status, text, s
 ## Markdown citations
 
 Press **❝ CITE** on any claim to copy a Markdown quote of it with its status, rounds, SHA-256, sources, tags and a portable link that lets readers re-check the fingerprint. Paste it into a forum post, GitHub issue, Reddit comment or notes app. Formatting characters in the claim are escaped. Nothing is uploaded or stored.
+
+## Post on X
+
+Press **𝕏 POST** on any claim to open X's post composer in a new tab with a short quote, the status (a local label, not independent verification), a short SHA-256 and a portable link that lets readers re-check the fingerprint. Long claims are shortened to fit 280 characters. Nothing is posted until you press Post on X, and the app loads nothing from X.

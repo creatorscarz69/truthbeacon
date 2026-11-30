@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-11-30
+
+### 𝕏 POST: broadcast a claim on X in one tap
+
+- Every claim card has a new **𝕏 POST** button (next to ❝ CITE). It opens X's own post composer (`https://x.com/intent/post`) in a new tab, pre-filled with a short quote of the claim, its status with the note "local label, not independent verification", the first 12 characters of its SHA-256, and the same portable `#c=` link that ↗ SHARE and ❝ CITE use, so anyone who taps it can open and fingerprint-check the claim in their own browser.
+- The text is cut to fit X's 280-character limit: long claims end with "…", and characters X counts double (CJK, emoji and similar) are counted double, leaving room for the link. Review notes are never included. DEMO claims ask for confirmation first.
+- Nothing is posted until you press Post on X. The app loads nothing from X; it only opens a link in a new tab (`noopener,noreferrer`), with no tracking. Opening the composer adds 1 to the claim's broadcast count (↗), the same as a share or copy does today, even if you then close the X tab without posting.
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged (only the existing `broadcasts` / `lastBroadcastAt` fields are updated). Service worker cache bumped to `truthbeacon-v1-2026-11-30-x-post`.
+- Validation: inline script syntax check (node), sw.js syntax check, manifest JSON check, local `python3 -m http.server` load check (200 for the app and every shell file), new jsdom tests (button on every card, composer URL and tab options, quote/status/short-hash text, link matches the portable claim link and opens with a fingerprint match, no notes, broadcast count +1, a 2,000-character CJK/emoji claim stays within 280, DEMO cancel opens nothing), and the earlier board, followed-beacons and OPML jsdom tests still pass. Not checked: a real post on X, how X counts the text in its composer, and pop-up blockers on real phones/browsers.
+
 ## 2026-11-27
 
 ### Link previews and install icons: the beacon shows itself when shared
