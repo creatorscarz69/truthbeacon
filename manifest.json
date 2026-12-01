@@ -49,5 +49,59 @@
       "url": "url"
     }
   },
-  "id": "./"
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "New claim",
+      "short_name": "New claim",
+      "description": "Write a new claim and fingerprint it with SHA-256",
+      "url": "./?go=new",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Check a broadcast",
+      "short_name": "Check",
+      "description": "Check pasted text against its SHA-256 fingerprint on this device",
+      "url": "./?go=check",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Search ledger",
+      "short_name": "Search",
+      "description": "Search your claims by text, hash or tag",
+      "url": "./?go=search",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Deploy beacon",
+      "short_name": "Deploy",
+      "description": "Embed, feeds, board and followed beacons",
+      "url": "./?go=deploy",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

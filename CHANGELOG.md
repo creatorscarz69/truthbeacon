@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-01
+
+### App shortcuts: jump straight to writing or checking a claim
+
+- The installed app now has four **app shortcuts** (new `shortcuts` list in manifest.json): **New claim**, **Check a broadcast**, **Search ledger** and **Deploy beacon**. Long-press the TruthBeacon icon on Android, or right-click it in the Windows/ChromeOS taskbar or macOS dock (Chromium/Edge installs), to open the app on that screen.
+- Each shortcut is a plain link (`./?go=new`, `./?go=check`, `./?go=search`, `./?go=deploy`), so the links also work in a normal browser tab or bookmark. **New claim** opens CONSOLE and focuses the claim box; **Check a broadcast** opens DEPLOY and focuses the broadcast-check box, so you can paste text and its SHA-256 at once; **Search ledger** focuses search; **Deploy beacon** opens the DEPLOY tab. `?go` is then removed from the address bar, while other parameters and the `#` part stay. Unknown values are ignored, `?embed=1` / `?rss=1` modes are unaffected, and share-target text (`?text=`) still loads alongside.
+- Offline: the shortcut links open the cached app shell (the service worker already serves the cached index.html for in-scope navigations with a query). No new files. Nothing loads from outside; no tracking.
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged, and no new keys are added. Service worker cache bumped to `truthbeacon-v1-2026-12-01-app-shortcuts`.
+- Validation: inline script syntax check (node), sw.js syntax check, manifest JSON check, local `python3 -m http.server` load check (200 for the app, `?go=new`, `?go=check` and every shell file), new jsdom tests (4 in-scope shortcuts with existing icons and share_target kept; each `?go` link selects the right tab and focuses the right field and removes `?go`; other params/hash kept; unknown value ignored; embed mode unaffected; share prefill still works with `?go`; no new storage keys), and the earlier board, followed-beacons, OPML and 𝕏 POST tests still pass. Not checked: the shortcut menu on a real installed app (Android launcher, Windows/macOS/ChromeOS), how many shortcuts each platform shows, and offline launch on a real device.
+
 ## 2026-11-30
 
 ### 𝕏 POST: broadcast a claim on X in one tap

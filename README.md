@@ -21,6 +21,8 @@ Three `[DEMO]` entries illustrate statuses on a fresh ledger with distinct ages,
 
 Keyboard: Arrow Left/Right, Home/End navigate tabs; `N` focuses claim input; `/` focuses search. Standard Tab and visible focus rings work throughout.
 
+App shortcuts: once installed, long-press (Android) or right-click (desktop taskbar/dock) the TruthBeacon icon for **New claim**, **Check a broadcast**, **Search ledger** and **Deploy beacon**. They also work as plain links: `?go=new`, `?go=check`, `?go=search`, `?go=deploy` (e.g. `https://creatorscarz69.github.io/truthbeacon/?go=check`) and work offline once the app has been opened.
+
 ## Grid / RSS / broadcasting
 
 - `?embed=1` or `#embed`: compact Grid Beacon, latest non-demo CERTAIN claim, MONSTRUM / TruthBeacon free attribution, Open and Copy embed.
