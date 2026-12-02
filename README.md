@@ -85,3 +85,7 @@ Press **❝ CITE** on any claim to copy a Markdown quote of it with its status, 
 ## Post on X
 
 Press **𝕏 POST** on any claim to open X's post composer in a new tab with a short quote, the status (a local label, not independent verification), a short SHA-256 and a portable link that lets readers re-check the fingerprint. Long claims are shortened to fit 280 characters. Nothing is posted until you press Post on X, and the app loads nothing from X.
+
+## Archive sources (Wayback Machine)
+
+Open **Sources** on any claim card: every http(s) source has **🗄 Save snapshot** (opens `https://web.archive.org/save/<url>` so you can preserve the page as evidence) and **Archived copies** (opens `https://web.archive.org/web/*/<url>` to see earlier snapshots). Cards with at least one such source also get a **🗄 ARCHIVE** button that opens Save for the first source. People who open a portable claim link (`#c=…`) see **Archived copies** next to each source in the Received claim dialog. These are plain links opened in a new tab; the app loads nothing from archive.org and stores nothing new. `javascript:`, `data:` and other non-web sources get no links.

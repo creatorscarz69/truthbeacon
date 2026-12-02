@@ -2,6 +2,17 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-02
+
+### Archive sources: preserve evidence on the Wayback Machine
+
+- Every claim card's **Sources** list now shows each source on its own line with two small links: **🗄 Save snapshot** opens the Internet Archive's Wayback Machine save page (`https://web.archive.org/save/<url>`) so you can preserve the page as it is today, and **Archived copies** opens the list of earlier snapshots (`https://web.archive.org/web/*/<url>`), so you can still show the evidence if the page is edited or removed. Cards with at least one web source also get a **🗄 ARCHIVE** button (next to 𝕏 POST) that opens Save for the first source and explains in a toast how to save the others.
+- The **Received claim** dialog (portable `#c=` links) now lists sources one per line with an **Archived copies** link next to each, so whoever receives a claim can check whether its evidence was preserved.
+- Links are built only from sources that pass the existing `safeURL()` check (http/https). The address is normalized by the browser's URL parser (spaces, quotes, `<`/`>` and non-ASCII characters are percent-encoded), the `#` part is dropped, and the result is HTML-escaped. `javascript:`, `data:` and invalid sources get no link. Every link opens in a new tab with `rel="noopener noreferrer"` and has an `aria-label` naming the source's host (e.g. "Save a Wayback Machine snapshot of the source on example.org (opens archive.org in a new tab)").
+- Offline/privacy: plain links only. The app loads nothing from archive.org (no fetch, no image, no script) and nothing is sent anywhere until you open a link and confirm on archive.org. The links show offline too, but archive.org needs a connection. Embed mode (`?embed=1`), portable boards (`#b=`), `?go=` shortcuts and the share target are unchanged.
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged, and no new keys are added. Archiving does not change a claim's broadcast count. Service worker cache bumped to `truthbeacon-v1-2026-12-02-archive-sources`.
+- Validation: inline script syntax check (node), sw.js syntax check, manifest JSON check, local `python3 -m http.server` load check (200 for the app, `?go=new` and every shell file), new jsdom tests (Save snapshot / Archived copies links with the exact encoded Wayback URLs for https and http sources, fragment dropped, new tab with noopener noreferrer, aria-label names the host; no links and no ARCHIVE button for `javascript:`/`data:`/invalid-only or source-less claims; ARCHIVE opens Save for the first safe source with a toast; nothing fetched from archive.org; claims unchanged and no new storage keys; Received claim dialog shows Archived copies for safe sources only; `?embed=1` claim beacon unaffected), and the earlier board, followed-beacons, OPML, 𝕏 POST and app-shortcut tests still pass. Not checked: real snapshots on archive.org (save rate limits, sites that block archiving, login prompts), pop-up blockers on real phones/browsers, and screen-reader output on real devices.
+
 ## 2026-12-01
 
 ### App shortcuts: jump straight to writing or checking a claim
