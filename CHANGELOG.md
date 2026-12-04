@@ -2,6 +2,17 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-04
+
+### QR codes: scan a claim from screen or paper to fingerprint-check it
+
+- Every claim card has a new **▦ QR** button (after ▣ CARD). It opens a dialog with a QR code of the claim's portable `#c=` check link. Scanning it with a phone camera opens TruthBeacon, which fingerprint-checks the claim and offers to save it as UNRESOLVED (the existing received-claim flow). The dialog shows the QR version, module size, error-correction level and link size, and warns when the code is dense (version 20 or higher) so you show it full-screen or print it at least 8 cm wide.
+- **Download PNG** saves `truthbeacon-qr-<first 8 hex of SHA-256>.png`: a crisp black-on-white code with a 4-module quiet zone and a caption `TruthBeacon · STATUS · SHA-256 <12 hex>`, for posters, flyers, slides and stickers. **Copy link** copies the same portable link.
+- **DEPLOY → 01 / GRID EMBED → ▦ Beacon QR** shows and downloads (`truthbeacon-qr-beacon.png`) a QR code of the beacon's own address, for self-advertising offline.
+- Built-in QR encoder (byte mode, versions 1–40, error correction M when it fits in the smallest version, otherwise L, automatic mask choice). No library, CDN or network request. Links over 2,953 bytes cannot fit in one QR code: the dialog says so, hides the code, disables Download and points to ↗ SHARE / ❝ CITE / 𝕏 POST. DEMO claims ask before making a code. Review notes are never included (the link is the same portable payload as ↗ SHARE).
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged and no keys are added. Making or downloading a QR code does not change a claim's broadcast count. Service worker cache bumped to `truthbeacon-v1-2026-12-04-qr-codes`.
+- Validation: inline JS and sw.js `node --check`, manifest JSON check, local `python3 -m http.server` load check (index, manifest, sw.js, icons 200). Encoder decoded with zxing-cpp for 750 test strings covering every version 1–40 at L and 626 strings covering every version 1–40 at M, plus Unicode text, with no failures. Headless Chrome end-to-end: ▦ QR dialog renders, the on-screen canvas and the labelled PNG both decode to exactly `portableURL(claim)`, opening that link shows the received dialog with FINGERPRINT MATCH, the over-capacity case disables Download, ▦ Beacon QR encodes the base URL, and there were no console errors. Not yet scanned with a real phone camera.
+
 ## 2026-12-03
 
 ### ClaimReview structured data: fact-check markup for blogs and search engines
