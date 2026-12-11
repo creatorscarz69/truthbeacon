@@ -45,7 +45,7 @@ Before changing a valid existing stored ledger, its raw JSON is retained once in
 
 SHA-256 uses Web Crypto when available and an equivalent UTF-8 pure-JavaScript SHA-256 fallback otherwise. The fingerprint check detects text/hash mismatches, not whether a claim is true. Existing fingerprints are preserved, never silently rewritten.
 
-`sw.js` caches the shell for offline use; navigations use network-first with an offline shell fallback, including query modes. Service workers require localhost or HTTPS. The current cache is `truthbeacon-v1-2026-11-26-portable-board`; activation only clears older TruthBeacon caches. Refresh once online to pick up an update.
+`sw.js` caches the shell for offline use; navigations use network-first with an offline shell fallback, including query modes. Service workers require localhost or HTTPS. The current cache is `truthbeacon-v1-2026-12-11-duplicate-guard`; activation only clears older TruthBeacon caches. Refresh once online to pick up an update.
 
 ## Scope
 
@@ -97,3 +97,7 @@ Press **{ } CLAIMREVIEW** on any claim card (next to ❝ CITE) to copy a schema.
 ## QR codes (scan to check)
 
 Press **▦ QR** on any claim card (next to ▣ CARD) to show a QR code of the claim's portable `#c=` check link. Point a phone camera at it: the link opens TruthBeacon, fingerprint-checks the claim (SHA-256) and offers to save it as UNRESOLVED, exactly like a shared link. **Download PNG** saves a print-ready image with a caption (status and short SHA-256) for posters, flyers or slides; **Copy link** copies the same link. **DEPLOY → 01 / GRID EMBED → ▦ Beacon QR** makes a QR code of the beacon's own address. The QR encoder is built into the page: nothing is fetched, uploaded or tracked, and it works offline. Links longer than 2,953 bytes (very long claims with many sources) do not fit in one QR code; the dialog says so and points to ↗ SHARE / ❝ CITE. DEMO claims ask first; review notes are never included.
+
+## Duplicate guard
+
+If you submit a claim in **CONSOLE** whose text is exactly the same as one already in your ledger (after trimming spaces), it is not added again. A toast tells you the status of the existing copy, the ledger shows that claim highlighted, and your text stays in the form so you can edit it. The existing claim is not changed. The check is case-sensitive, just like the SHA-256 fingerprint.

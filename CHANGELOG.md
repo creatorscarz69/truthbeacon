@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-11
+
+### Duplicate guard: the same claim text is not added twice
+
+- Submitting a claim in **CONSOLE → INJECT A CLAIM** now checks the ledger first. If a claim with exactly the same text (after trimming) is already stored, nothing is added. The toast says which status the existing copy has (e.g. "Already in your ledger as CERTAIN — same text, same SHA-256. Not added again."), and if more than one copy already exists it adds the copy count. Duplicates of a DEMO claim are marked [DEMO]. Your typed text and sources stay in the form so you can edit them.
+- The existing claim is brought into view: CONSOLE opens, the search box and status filter are cleared so the card is visible, the earliest copy is highlighted, and the page scrolls to it. The existing claim itself is never changed: its status, rounds, notes and sources stay as they were, and newly typed sources are not merged in (add them with REVIEW / STATUS if you want).
+- The comparison is exact and case-sensitive, like the SHA-256 fingerprint itself: text that differs only in letter case or inner spacing is still a new claim. Only the submit form is guarded; JSON import/merge, feed imports and saving a received `#c=` link keep their existing duplicate rules (saving a received claim already skips a fingerprint already in the ledger).
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged, no keys are added, and duplicates already stored from earlier versions are left in place. Service worker cache bumped to `truthbeacon-v1-2026-12-11-duplicate-guard`.
+- Validation: inline JS and sw.js `node --check`, manifest JSON check, new jsdom tests (new claim still saved and form reset; exact duplicate with surrounding spaces not added; toast names the existing status; typed text kept; search/filter cleared and existing card highlighted; existing claim untouched; case-different text saved as new; multiple copies report the count and highlight the earliest; DEMO duplicate marked [DEMO]; no new storage keys and claim shape unchanged; submit button re-enabled), and the earlier archive, board, ClaimReview, followed-beacons, OPML, app-shortcut and 𝕏 POST tests still pass.
+
 ## 2026-12-04
 
 ### QR codes: scan a claim from screen or paper to fingerprint-check it
