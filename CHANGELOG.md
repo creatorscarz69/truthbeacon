@@ -2,6 +2,18 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-14
+
+### Print / Save as PDF: a clean paper dossier of your claims
+
+- CONSOLE has a new **🖨 PRINT / PDF** button above the ledger. It prints the claims shown in the ledger (your current search and status filter; DEMO entries are left out) as a plain black-on-white dossier, or saves it as a PDF if you choose **Save as PDF** in the print dialog. **DEPLOY → 02 / RSS + OPEN DATA → 🖨 Print / Save as PDF** prints every non-demo claim, ignoring the filter.
+- The dossier has a title, the print time (America/New_York), the scope (filter/search), status counts, the beacon address and a note that statuses are local confidence labels, not independent verification. Each claim shows its status, review rounds, full text, the **full SHA-256 fingerprint**, created/updated times, tags and every source written out in full, so a printed copy or PDF can be checked by hand. A footer explains how to verify: paste the text and SHA-256 into DEPLOY → Check a broadcast, or run `printf %s "claim text" | sha256sum`. Review notes are never printed. Claim cards stay together on one page where possible.
+- Pressing Ctrl+P / ⌘P (or the browser's Print menu) on the app also prints this dossier for the claims shown, instead of the dark screen layout. Embed (`?embed=1`) and RSS (`?rss=1`) views print as before.
+- If no non-demo claims match, a toast explains and the print dialog is not opened.
+- Offline/privacy: built on your device from the local ledger, works offline; nothing is fetched or sent.
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged and no keys are added. Printing does not change a claim's broadcast count. Service worker cache bumped to `truthbeacon-v1-2026-12-14-print-dossier`.
+- Validation: inline JS and sw.js `node --check`, manifest JSON check, local `python3 -m http.server` load check (app, `?go=new`, manifest, sw.js 200), new jsdom tests (dossier is a direct body child; PRINT / PDF prints the 3 non-demo claims with full SHA-256, full sources, ET times and status counts, no review notes, no DEMO; HTML in claim text is escaped; status filter respected and print-all ignores it; Ctrl+P (beforeprint) builds the dossier for the shown claims; afterprint restores the normal layout; no matches and demo-only ledgers give a toast and no print; embed mode not affected; claims and storage keys unchanged), and the earlier archive, board, ClaimReview, followed-beacons, OPML, app-shortcut and 𝕏 POST tests still pass. Not checked: the actual printed/PDF layout in real browsers (headless Chrome PDF capture failed on the box) and phone print dialogs.
+
 ## 2026-12-11
 
 ### Duplicate guard: the same claim text is not added twice
