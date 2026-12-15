@@ -105,3 +105,7 @@ Press **▦ QR** on any claim card (next to ▣ CARD) to show a QR code of the c
 ## Duplicate guard
 
 If you submit a claim in **CONSOLE** whose text is exactly the same as one already in your ledger (after trimming spaces), it is not added again. A toast tells you the status of the existing copy, the ledger shows that claim highlighted, and your text stays in the form so you can edit it. The existing claim is not changed. The check is case-sensitive, just like the SHA-256 fingerprint.
+
+## Re-check due
+
+Truth ages. Each claim card shows "✓ checked …", the time since its last REVIEW / STATUS save or ATTEST round (or creation). After 30 days without one it is marked ⏰ RE-CHECK DUE, and the ledger filter **⏰ RE-CHECK DUE (n)** lists exactly those claims so you can re-open their sources. Nothing new is stored; it is computed from each claim's history.

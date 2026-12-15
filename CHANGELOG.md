@@ -2,6 +2,18 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-15
+
+### Re-check due: claims you have not looked at in 30+ days surface on their own
+
+- Every non-demo claim card now shows **✓ checked …** in its meta row: how long since its last **REVIEW / STATUS** save or **+ ATTEST ROUND** (or since it was created, if never reviewed). Hover it for the exact timestamp.
+- A claim with no review or attestation round in **30+ days** gets a gold **⏰ RE-CHECK DUE** marker. Broadcasting, sharing, printing or importing does not count as a check; only reviewing or attesting does.
+- The ledger status filter has a new **⏰ RE-CHECK DUE (n)** option with a live count, listing just the claims due for a fresh look at their sources. Saving a review (or attesting) clears the marker immediately.
+- **🖨 PRINT / PDF** respects the new filter; the dossier scope line reads "RE-CHECK DUE only (no review or attestation in 30+ days)".
+- Demo entries are never marked due.
+- No storage changes: the date is derived from each claim's existing `history` (`manual-review` / `local-attestation` entries) and `createdAt`. `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and `truthbeacon:v1:preImportBackup` are unchanged and no keys are added. Works offline. Service worker cache bumped to `truthbeacon-v1-2026-12-15-recheck-due`.
+- Validation: inline JS and sw.js `node --check`, manifest JSON check, new jsdom test (`recheck.dom.test.js`: due count 3 of 6, demo/recently reviewed/new claims excluded, broadcast-only history still due, "checked 45d ago" label, filter shows only due claims, print scope label, saving a review clears due and updates the count, stored claim shape and storage keys unchanged), and the earlier print, archive, board, follows, shortcuts, X POST and OPML tests still pass.
+
 ## 2026-12-14
 
 ### Print / Save as PDF: a clean paper dossier of your claims
