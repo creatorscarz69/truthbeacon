@@ -2,6 +2,17 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-16
+
+### Thin evidence: CERTAIN and PROBABLE claims show how many independent sites back them
+
+- Every non-demo claim card now shows **🔗 N sites** in its meta row: the number of distinct web domains among its sources (`www.` and subdomains of the same site count once, e.g. `www.example.com` and `example.com`; country second-level domains such as `.co.uk` / `.gov.uk` are handled). Hover it to see the domains.
+- A claim labelled **CERTAIN** or **PROBABLE** with fewer than **2 independent sites** gets a gold **⚠ THIN EVIDENCE** marker, a nudge to add a source from another outlet in REVIEW / STATUS or lower the label. UNRESOLVED and demo claims are never marked.
+- The ledger status filter has a new **⚠ THIN EVIDENCE (n)** option with a live count. Adding a second-site source in REVIEW / STATUS clears the marker immediately.
+- **🖨 PRINT / PDF** respects the new filter; the dossier scope line reads "THIN EVIDENCE only (CERTAIN/PROBABLE with fewer than 2 independent source sites)".
+- No storage changes: derived from each claim's existing `sources`. `truthbeacon:v1:claims` and the other keys are unchanged and no keys are added. Nothing is fetched; works offline. Service worker cache bumped to `truthbeacon-v1-2026-12-16-thin-evidence`.
+- Validation: inline JS and sw.js `node --check`, new jsdom test (`thin.dom.test.js`: thin count 2 of 6, site counts 1/2/3/0, demo shows no count, filter shows only thin claims, print scope label, adding a second-site source via review clears it and updates the count, stored claim shape and storage keys unchanged), and the earlier re-check, print, archive, board, follows, shortcuts, X POST, OPML and ClaimReview tests still pass.
+
 ## 2026-12-15
 
 ### Re-check due: claims you have not looked at in 30+ days surface on their own
