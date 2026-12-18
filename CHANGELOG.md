@@ -2,6 +2,17 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-18
+
+### Local audit trail: inspect a claim's full History (N) on its card
+
+- Every claim card in **CONSOLE** and **SWARM** now shows a collapsible **History (N)** disclosure whenever the claim has recorded local events (hidden when empty, including demo claims with no history).
+- Events are listed newest-first with relative age (hover for the exact America/New_York timestamp), event kind (**REVIEW**, **ATTEST RND NN**, **RECEIVED LINK**, **IMPORTED FEED**, or any custom/legacy type), status transitions (`UNRESOLVED → PROBABLE`), provenance/fingerprint match details, and the recorded reason — so earlier review notes are no longer hidden after a newer review overwrites the top note.
+- Saving a review in **REVIEW / STATUS**, running **+ ATTEST ROUND** or **+ RUN LOCAL ROUND**, saving a received `#c=` link, or importing from a JSON Feed updates **History (N)** immediately.
+- Strictly local and private: history is never included in portable `#c=` links, embeds, RSS, JSON Feed, CSV, ClaimReview JSON-LD, X posts, share cards, or printed dossiers.
+- No storage changes: reads each claim's existing `history` array. `truthbeacon:v1:claims` and all other keys are unchanged and no keys are added. Works completely offline. Service worker cache bumped to `truthbeacon-v1-2026-12-18-claim-history`.
+- Validation: inline JS and `sw.js` `node --check`, `manifest.json` JSON check, new jsdom test (`history.dom.test.js`: empty/demo cards omit History, newest-first ordering across review/attest/received-link/imported-feed/unknown events, `etTime` titles, XSS escaping of reasons and feed names, live update after review and swarm attestation without losing prior reasons, privacy checks on portable payload / CSV / ClaimReview / print dossier, storage shape and keys unchanged), plus all existing tests in `/workspace/tb-tests/`.
+
 ## 2026-12-16
 
 ### Thin evidence: CERTAIN and PROBABLE claims show how many independent sites back them
