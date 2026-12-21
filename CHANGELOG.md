@@ -2,6 +2,17 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-21
+
+### Clickable #tag filters & editable tags in REVIEW / STATUS
+
+- **Tag filter bar in CONSOLE**: whenever any claim in your ledger has tags, a compact **TAGS** chip bar appears below the search/status controls showing every distinct tag with its claim count (case-insensitively grouped, sorted by frequency then name). Click any chip to filter the ledger to that tag, and click it again or press **× Clear** to reset.
+- **Clickable `#tag` chips on claim cards**: tags on every claim card in **CONSOLE** and **SWARM** are now interactive buttons instead of static text. Clicking a tag in **SWARM** jumps to **CONSOLE** filtered to that tag.
+- **Editable tags in REVIEW / STATUS**: added a **TAGS / COMMA SEPARATED** field to the review dialog, pre-filled with the claim's current tags so you can add, rename, or remove tags after submission. If removing a tag leaves the active tag filter empty, the filter clears automatically.
+- **Topic dossiers & duplicate guard**: **🖨 PRINT / PDF** respects the active tag filter and records `tag #<name>` in the dossier scope line; submitting a duplicate claim clears any active tag filter so the highlighted existing claim is always visible.
+- No storage changes: uses each claim's existing `tags` array. `truthbeacon:v1:claims` and all other keys are unchanged and no keys are added. Works completely offline. Service worker cache bumped to `truthbeacon-v1-2026-12-21-tag-filters`.
+- Validation: inline JS and `sw.js` `node --check`, `manifest.json` JSON check, new jsdom test (`tags.dom.test.js`: hidden bar when untagged, frequency sorting and case-insensitive dedupe, bar and card chip filtering, `aria-pressed` and `× Clear`, SWARM-to-CONSOLE jump, status+tag combination, Print dossier scope line, REVIEW tag editing and stale-filter auto-clear, duplicate guard reset, XSS escaping of hostile tags, storage shape and keys unchanged), plus all 13 existing tests in `/workspace/tb-tests/`.
+
 ## 2026-12-18
 
 ### Local audit trail: inspect a claim's full History (N) on its card
