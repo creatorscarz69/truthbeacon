@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-22
+
+### Tamper diff & one-click Save / View in ledger inside Check a received broadcast
+
+- **Inline tamper diff in DEPLOY → 05 / CHECK A RECEIVED BROADCAST**: when a pasted message contains both a portable `#c=` link and edited visible text, TruthBeacon now highlights the exact word-level changes (`<del>` removed from the link's fingerprinted text, `<ins>` added in the pasted text) right under the MISMATCH verdict, so quote-tampering is visible at a glance. All diff text is HTML-escaped.
+- **One-click Save to my ledger as UNRESOLVED**: when a checked broadcast, **❝ CITE** quote, or `#c=` link returns a verified **MATCH** and is not yet in your ledger, a **Save to my ledger as UNRESOLVED** button appears right below the verdict. Saving preserves sources and tags from `#c=` links, tags the entry `#received`, records a local `CHECKED BROADCAST` or `RECEIVED LINK` provenance event in **History (N)**, and jumps to the highlighted claim in **CONSOLE**. MISMATCH, NO FINGERPRINT, and CANNOT CHECK results never offer a Save button.
+- **View in ledger →**: when a checked claim already matches an entry in your ledger, a **View in ledger →** button jumps straight to that claim in **CONSOLE** (clearing any active search, status, or tag filters).
+- No storage changes: uses the existing claim shape and `history` array. `truthbeacon:v1:claims` and all other keys are unchanged and no keys are added. Works completely offline. Service worker cache bumped to `truthbeacon-v1-2026-12-22-check-diff-save`.
+- Validation: inline JS and `sw.js` `node --check`, `manifest.json` JSON check, new jsdom test (`check-diff-save.dom.test.js`: word-level tamper diff with XSS escaping, one-click save for verified broadcast and `#c=` link with `CHECKED BROADCAST` / `RECEIVED LINK` history, **View in ledger →** jump with filter reset, no Save button on MISMATCH / NO FINGERPRINT, storage keys unchanged), plus all 14 existing tests in `/workspace/tb-tests/`.
+
 ## 2026-12-21
 
 ### Clickable #tag filters & editable tags in REVIEW / STATUS
