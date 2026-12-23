@@ -111,3 +111,7 @@ If you submit a claim in **CONSOLE** whose text is exactly the same as one alrea
 Truth ages. Each claim card shows "✓ checked …", the time since its last REVIEW / STATUS save or ATTEST round (or creation). After 30 days without one it is marked ⏰ RE-CHECK DUE, and the ledger filter **⏰ RE-CHECK DUE (n)** lists exactly those claims so you can re-open their sources. Nothing new is stored; it is computed from each claim's history.
 
 One source is not a consensus. Each claim card shows "🔗 N sites", the number of distinct web domains among its sources. A CERTAIN or PROBABLE claim backed by fewer than 2 independent sites is marked ⚠ THIN EVIDENCE, and the ledger filter has a ⚠ THIN EVIDENCE option (also used by PRINT / PDF). Add a source from another outlet in REVIEW / STATUS to clear it. Nothing is stored or fetched for this.
+
+## Standalone proof receipts
+
+Press **📄 PROOF** on any claim card to download a standalone, zero-dependency HTML receipt (`truthbeacon-proof-<hash8>.html`). Anyone can double-click it offline in a browser to re-check the SHA-256 fingerprint of the visible claim text (showing **MATCH** or **MISMATCH** if the file was edited), print it cleanly, or follow its **Open & check in TruthBeacon ↗** `#c=` link. Private review notes are never included.

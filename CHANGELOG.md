@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-23
+
+### Standalone self-verifying HTML proof receipt (📄 PROOF)
+
+- **One-click offline proof receipt on every claim card**: added a **📄 PROOF** button on claim cards in **CONSOLE** and **SWARM** that downloads a standalone, zero-dependency HTML file (`truthbeacon-proof-<hash8>.html`).
+- **Live on-device tamper detection**: opening the downloaded `.html` file in any browser — even completely offline or via `file://` — re-computes the SHA-256 of the visible claim text (using Web Crypto with the same pure-JS SHA-256 fallback) and immediately displays a **✓ FINGERPRINT MATCH** or **✕ FINGERPRINT MISMATCH** banner, flagging any post-export edit to the file.
+- **Privacy, XSS safety & self-advertising**: private review notes are never included, only safe `http://` / `https://` source URLs are linked, all claim fields are HTML-escaped, and `DEMO` claims prompt before downloading. Each receipt includes **Copy SHA-256**, **🖨 Print / Save PDF** (with clean black-on-white print styles), and an **Open & check in TruthBeacon ↗** portable `#c=` link when exported from an `http(s)` origin.
+- No storage changes: `truthbeacon:v1:claims` and all other keys are unchanged and no keys are added. Works completely offline. Service worker cache bumped to `truthbeacon-v1-2026-12-23-html-proof-receipt`.
+- Validation: inline JS and `sw.js` `node --check`, `manifest.json` JSON check, new jsdom test (`proof.dom.test.js`: downloads standalone HTML proof receipt, executes the downloaded receipt in a fresh jsdom window to confirm live `MATCH` on unmodified text and `MISMATCH` when the claim text in the file is tampered, verifies XSS escaping of hostile `</script>`/`<img>` payloads, safe `http(s)` source filtering, private notes exclusion, DEMO confirm guard, intact single inline `<script>` in `index.html`, and zero storage changes), plus all 15 existing tests in `/workspace/tb-tests/`.
+
 ## 2026-12-22
 
 ### Tamper diff & one-click Save / View in ledger inside Check a received broadcast
