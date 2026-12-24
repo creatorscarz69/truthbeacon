@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-24
+
+### Copy the Link, Giscus comments and books by the author
+
+- **🔗 Copy the Link** button in the header (visible on desktop and mobile). It copies the canonical site URL `https://creatorscarz69.github.io/truthbeacon/` plus the current path, without query parameters (such as `utm_*`) or the hash, so no tracking data is copied. It uses `navigator.clipboard.writeText`, falls back to a temporary textarea with `execCommand('copy')`, and finally to the existing manual-copy dialog. A short toast confirms the copy. Where `navigator.share` exists (mostly mobile), a **↗ Share** button appears next to it and shares the same clean URL. Existing per-claim `#c=` links and share features are unchanged.
+- **Comments (Giscus / GitHub Discussions)**: a COMMENTS section below the ledger, backed by GitHub Discussions on `creatorscarz69/truthbeacon` (repo id `R_kgDOVvDKCQ`, category **Announcements**, id `DIC_kwDOVvDKCc4DOSS4`), mapped by pathname, dark theme, reactions on, input at top. The `https://giscus.app/client.js` script is injected only when the section scrolls into view (IntersectionObserver) or **💬 Show comments** is pressed, and never in the `?embed=1` / `#embed` or `?rss=1` / `#rss` views. If Giscus cannot load (for example while the Giscus GitHub app is not installed), the error frame is hidden and a short note links to the Discussions page instead. `sw.js` lets `giscus.app` requests pass straight to the network and never caches them. Comments are visitors' opinions, not verification of any claim.
+- **Books by the author**: a small section under the comments with Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf), linking *A Scar Upon Creation... 33 degrees of Cipher* (Eternal Scars Saga) and *The Garden of Eve* (marked **Mature content (18+)**) on Gumroad, with `target="_blank" rel="noopener"`.
+- No storage changes: `truthbeacon:v1:claims` and `truthbeacon:v1:follows` are unchanged and no keys are added. Service worker cache bumped to `truthbeacon-v1-2026-12-24-copy-link-comments`.
+- Validation: inline JS and `sw.js` pass `node --check`; all 17 jsdom suites pass, including the new `copylink-comments.dom.test.js`. Headless Chrome confirmed lazy loading on scroll, no Giscus requests in embed/RSS views, and the mobile header button.
+
 ## 2026-12-23
 
 ### Standalone self-verifying HTML proof receipt (📄 PROOF)

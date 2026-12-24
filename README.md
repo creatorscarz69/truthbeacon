@@ -115,3 +115,16 @@ One source is not a consensus. Each claim card shows "🔗 N sites", the number 
 ## Standalone proof receipts
 
 Press **📄 PROOF** on any claim card to download a standalone, zero-dependency HTML receipt (`truthbeacon-proof-<hash8>.html`). Anyone can double-click it offline in a browser to re-check the SHA-256 fingerprint of the visible claim text (showing **MATCH** or **MISMATCH** if the file was edited), print it cleanly, or follow its **Open & check in TruthBeacon ↗** `#c=` link. Private review notes are never included.
+
+## Copy the Link, comments and books (2026-12-24)
+
+**🔗 Copy the Link** (top right of the header) copies `https://creatorscarz69.github.io/truthbeacon/` plus the current path, with query parameters and the hash removed. On phones and other devices with `navigator.share`, a **↗ Share** button appears beside it.
+
+**Comments** at the bottom of the page use [Giscus](https://giscus.app), which stores comments as GitHub Discussions on `creatorscarz69/truthbeacon`. Nothing is loaded from giscus.app until the comments section scrolls into view or you press **Show comments**, and it never loads in the embed or RSS views. Commenters sign in with GitHub, and moderation happens in GitHub Discussions. Comments are opinions, not verification.
+
+Giscus setup:
+1. Discussions must be enabled on `creatorscarz69/truthbeacon` (`gh repo edit creatorscarz69/truthbeacon --enable-discussions`). Done on 2026-12-24.
+2. The repository owner installs the Giscus app at https://github.com/apps/giscus: click **Install**, choose the account, select **Only select repositories** → `truthbeacon`, then **Install**. Until then the comments area shows a short note linking to the Discussions instead of the comment box.
+3. Configuration in `index.html`: `data-repo-id="R_kgDOVvDKCQ"`, `data-category="Announcements"`, `data-category-id="DIC_kwDOVvDKCc4DOSS4"`, `data-mapping="pathname"`. Announcements means only maintainers and Giscus can start new threads.
+
+**Books by the author**: Richard Paul Shover II (writing as Boris Scarz Sanctuary Wolf). *A Scar Upon Creation... 33 degrees of Cipher* (Eternal Scars Saga) https://wolfscar5.gumroad.com/l/clhamu and *The Garden of Eve* (mature content, 18+) https://wolfscar5.gumroad.com/l/etogb.
