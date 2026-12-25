@@ -2,6 +2,16 @@
 
 All notable changes to TruthBeacon are documented here.
 
+## 2026-12-25
+
+### Scannable verification card (▦ SCAN CARD)
+
+- Every claim card in **CONSOLE** and **SWARM** has a new **▦ SCAN CARD** button (next to ▦ QR). It downloads a 1200×1200 PNG, `truthbeacon-scan-<first 12 hex of SHA-256>.png`, made on your device: the status badge, the claim text (wrapped, cut with … if very long), the **full SHA-256 fingerprint**, rounds, created and card-made times (America/New_York), source and independent-site counts, a **QR code of the claim's portable `#c=` check link**, and the footer "Free, local-first, no tracking: creatorscarz69.github.io/truthbeacon/". Unlike the 1200×630 ▣ CARD image, a posted or printed scan card can be scanned with a phone camera: the link opens TruthBeacon, fingerprint-checks the claim and offers to save it as UNRESOLVED.
+- The QR code uses the existing built-in encoder and the same portable link as ▦ QR / ↗ SHARE, drawn with an integer module size and a 4-module white quiet zone. If the link is too long for one QR code (over 2,953 bytes), the card is still made, with a note in place of the QR pointing to 📄 PROOF or ❝ CITE.
+- On touch devices that can share files, the card goes to the device share sheet with the portable link; elsewhere it downloads. DEMO claims ask for confirmation first. Review notes are never drawn. Canvas text is drawn, not parsed as HTML. Nothing is fetched or uploaded; works offline.
+- No storage changes: `truthbeacon:v1:claims`, `truthbeacon:v1:follows` and other keys are unchanged and no keys are added. Making a scan card does not change a claim's broadcast count. Service worker cache bumped to `truthbeacon-v1-2026-12-25-scan-card`.
+- Validation: inline JS and `sw.js` pass `node --check`; all 17 existing jsdom suites plus the new `scancard.dom.test.js` pass (18 total). Headless Chrome: cards for a short CERTAIN claim and a 1,900-character PROBABLE claim decoded (jsQR) to exactly the portable `#c=` link, with no notes in the payload, and the decoded short link opened with FINGERPRINT MATCH; a 2,000-character Unicode claim too large for QR showed the fallback note. Not checked: scanning a posted, compressed image with a real phone camera.
+
 ## 2026-12-24
 
 ### Copy the Link, Giscus comments and books by the author

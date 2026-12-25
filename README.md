@@ -102,6 +102,10 @@ Press **🖨 PRINT / PDF** above the CONSOLE ledger to print the claims you see 
 
 Press **▦ QR** on any claim card (next to ▣ CARD) to show a QR code of the claim's portable `#c=` check link. Point a phone camera at it: the link opens TruthBeacon, fingerprint-checks the claim (SHA-256) and offers to save it as UNRESOLVED, exactly like a shared link. **Download PNG** saves a print-ready image with a caption (status and short SHA-256) for posters, flyers or slides; **Copy link** copies the same link. **DEPLOY → 01 / GRID EMBED → ▦ Beacon QR** makes a QR code of the beacon's own address. The QR encoder is built into the page: nothing is fetched, uploaded or tracked, and it works offline. Links longer than 2,953 bytes (very long claims with many sources) do not fit in one QR code; the dialog says so and points to ↗ SHARE / ❝ CITE. DEMO claims ask first; review notes are never included.
 
+## Scannable verification card (2026-12-25)
+
+Press **▦ SCAN CARD** on any claim card in CONSOLE or SWARM to download a 1200×1200 PNG (`truthbeacon-scan-<hash12>.png`) showing the claim, its status, the full SHA-256, created and card-made times (America/New_York), source counts, a QR code of the claim's portable `#c=` check link, and the beacon address `creatorscarz69.github.io/truthbeacon/`. Post it on X, Discord, Reddit or print it: anyone can scan the QR code with a phone camera to open TruthBeacon, fingerprint-check the claim and optionally save it as UNRESOLVED. If the check link is too long for one QR code, the card is still made with a note instead of the code. On phones that can share files it opens the share sheet instead. Review notes are never included, and nothing is uploaded or stored.
+
 ## Duplicate guard
 
 If you submit a claim in **CONSOLE** whose text is exactly the same as one already in your ledger (after trimming spaces), it is not added again. A toast tells you the status of the existing copy, the ledger shows that claim highlighted, and your text stays in the form so you can edit it. The existing claim is not changed. The check is case-sensitive, just like the SHA-256 fingerprint.
